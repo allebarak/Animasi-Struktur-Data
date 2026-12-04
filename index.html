@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8fa">
 <meta name="description" content="Pelajari Array, Linked List, Stack, Queue, Tree, dan Graph melalui visualisasi interaktif, operasi langsung, perbandingan kompleksitas, dan kuis.">
-<title>DATA STRUCTURES STUDIO</title>
+<title>DATA STRUCTURES STUDIO — Final Polish Edition</title>
 <style>
 :root{
  --bg:#f7f8fa;--paper:#fff;--ink:#202733;--muted:#687385;--line:#e5e9ef;
@@ -1642,6 +1642,35 @@ body.dark .complexity{background:#2a3748;color:#d4dfef}
 @media(max-width:580px){.lesson-path{justify-content:flex-start;gap:7px 10px;padding:11px 13px;font-size:9px}.lesson-path i{display:none}}
 @media(prefers-reduced-motion:reduce){.lesson.arrive{animation:none}}
 
+
+/* DATAVERSE 3.0 — Algorithm Visualizer */
+#algorithmLab{margin-top:58px;scroll-margin-top:28px}
+#algorithmLab .algo-shell{background:var(--paper,#fff);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:var(--shadow)}
+#algorithmLab .algo-intro{max-width:720px;color:var(--muted);font-size:13px}
+#algorithmLab .algo-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:20px 0}
+#algorithmLab .algo-field{display:flex;flex-direction:column;gap:6px;min-width:145px;flex:1}
+#algorithmLab .algo-field label{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+#algorithmLab select,#algorithmLab input{width:100%;min-height:40px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--paper,#fff);color:var(--ink);font:inherit;font-size:12px}
+#algorithmLab .algo-buttons{display:flex;flex-wrap:wrap;gap:7px}
+#algorithmLab .algo-btn{border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:var(--paper,#fff);color:var(--ink);font-size:11px;font-weight:800}
+#algorithmLab .algo-btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+#algorithmLab .algo-btn:disabled{opacity:.4;cursor:not-allowed}
+#algorithmLab .algo-stage{min-height:250px;border:1px solid var(--line);border-radius:14px;padding:22px 14px 34px;background:var(--bg);display:flex;align-items:end;justify-content:center;gap:clamp(4px,1.2vw,12px);overflow:hidden}
+#algorithmLab .algo-bar{flex:1;max-width:70px;min-width:12px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#88a7c7,#55799f);position:relative;transition:height .28s ease,background .2s,transform .2s;box-shadow:0 5px 12px #34516b20}
+#algorithmLab .algo-bar span{position:absolute;bottom:-23px;left:50%;transform:translateX(-50%);font:700 10px ui-monospace,monospace;color:var(--muted)}
+#algorithmLab .algo-bar.active{background:linear-gradient(180deg,#e6b77a,#c78b4e);transform:translateY(-5px)}
+#algorithmLab .algo-bar.sorted{background:linear-gradient(180deg,#91b9a5,#5f9278)}
+#algorithmLab .algo-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:11px}
+#algorithmLab .algo-explain{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:var(--paper)}
+#algorithmLab .algo-explain strong{display:block;font-size:12px;margin-bottom:4px}
+#algorithmLab .algo-explain p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+#algorithmLab .algo-complexity{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+#algorithmLab .algo-stat{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+#algorithmLab .algo-stat small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;font-weight:800;letter-spacing:.08em}
+#algorithmLab .algo-stat b{display:block;margin-top:4px;font:800 15px ui-monospace,monospace;color:var(--ink)}
+@media(max-width:560px){#algorithmLab .algo-stage{min-height:210px;padding-left:7px;padding-right:7px}#algorithmLab .algo-complexity{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#algorithmLab .algo-bar{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1653,7 +1682,7 @@ body.dark .complexity{background:#2a3748;color:#d4dfef}
  </a>
  <nav class="nav" aria-label="Navigasi utama">
   <a href="#materi" class="active">Materi</a><a href="#komparasi">Komparasi</a><a href="#latihan">Latihan</a>
- </nav>
+ <a href="#algorithmLab">Algorithm Lab</a></nav>
  <button class="theme" id="themeBtn" type="button">◐ Tema</button>
 </header>
 
@@ -1740,6 +1769,37 @@ body.dark .complexity{background:#2a3748;color:#d4dfef}
   </div>
  </div>
 </section>
+
+<section id="algorithmLab">
+ <div class="section-head">
+  <div><div class="eyebrow">INTERACTIVE LAB · DATAVERSE 3.0</div><h2>Algorithm Visualizer</h2></div>
+  <p>Lihat algoritma mengurutkan data, langkah demi langkah.</p>
+ </div>
+ <div class="algo-shell">
+  <p class="algo-intro">Atur angka dan pilih metode sorting. Jalankan animasi atau kendalikan prosesnya sendiri untuk memahami bagaimana setiap elemen dibandingkan dan dipindahkan.</p>
+  <div class="algo-toolbar">
+   <div class="algo-field"><label for="algoType">Algoritma</label><select id="algoType"><option value="bubble">Bubble Sort</option><option value="selection">Selection Sort</option><option value="insertion">Insertion Sort</option><option value="merge">Merge Sort</option></select></div>
+   <div class="algo-field"><label for="algoInput">Data (pisahkan dengan koma)</label><input id="algoInput" value="42, 18, 35, 7, 29, 11, 50"></div>
+   <div class="algo-field"><label for="algoSpeed">Kecepatan</label><select id="algoSpeed"><option value="1100">Lambat</option><option value="650" selected>Normal</option><option value="260">Cepat</option></select></div>
+   <div class="algo-buttons"><button class="algo-btn" id="algoGenerate" type="button">Acak data</button><button class="algo-btn primary" id="algoBuild" type="button">Mulai ulang</button></div>
+  </div>
+  <div class="algo-stage" id="algoStage" role="img" aria-label="Visualisasi batang data yang sedang diurutkan"></div>
+  <div class="algo-meta"><span id="algoStep">Langkah 0 dari 0</span><span id="algoCounts">Perbandingan: 0 · Pertukaran: 0</span></div>
+  <div class="algo-buttons">
+   <button class="algo-btn" id="algoPrev" type="button">← Sebelumnya</button>
+   <button class="algo-btn primary" id="algoPlay" type="button">▶ Play</button>
+   <button class="algo-btn" id="algoNext" type="button">Berikutnya →</button>
+   <button class="algo-btn" id="algoReset" type="button">Reset</button>
+  </div>
+  <div class="algo-explain" aria-live="polite"><strong id="algoAction">Siap belajar sorting?</strong><p id="algoDetail">Tekan Play atau Berikutnya untuk melihat proses pengurutan.</p></div>
+  <div class="algo-complexity">
+   <div class="algo-stat"><small>Best case</small><b id="algoBest">O(n)</b></div>
+   <div class="algo-stat"><small>Average case</small><b id="algoAverage">O(n²)</b></div>
+   <div class="algo-stat"><small>Worst case</small><b id="algoWorst">O(n²)</b></div>
+  </div>
+ </div>
+</section>
+
 </main>
 <footer><span>DATA STRUCTURES STUDIO</span><span>Belajar konsep. Amati proses. Pahami trade-off.</span></footer>
 </div>
@@ -2246,5 +2306,62 @@ $("backFromQuiz").addEventListener("click",closeQuizPage);
 })();
 
 </script>
+
+<script>
+/* DATAVERSE 3.0 — deterministic, step-by-step sorting engine */
+(()=>{
+ const $=id=>document.getElementById(id);
+ const stage=$("algoStage"); if(!stage)return;
+ const complexity={
+  bubble:["O(n)","O(n²)","O(n²)"],
+  selection:["O(n²)","O(n²)","O(n²)"],
+  insertion:["O(n)","O(n²)","O(n²)"],
+  merge:["O(n log n)","O(n log n)","O(n log n)"]
+ };
+ let original=[42,18,35,7,29,11,50],steps=[],cursor=0,timer=null;
+ const names={bubble:"Bubble Sort",selection:"Selection Sort",insertion:"Insertion Sort",merge:"Merge Sort"};
+ function record(a,active=[],sorted=[],action="",detail="",comparison=0,swaps=0){
+  steps.push({a:[...a],active:[...active],sorted:[...sorted],action,detail,comparison,swaps});
+ }
+ function buildSteps(type,input){
+  steps=[];let a=[...input],cmp=0,sw=0,n=a.length;
+  record(a,[],[],"Data siap diproses","Algoritma "+names[type]+" akan mengurutkan "+n+" elemen.",cmp,sw);
+  if(type==="bubble"){
+   for(let i=0;i<n-1;i++){let moved=false;for(let j=0;j<n-i-1;j++){cmp++;record(a,[j,j+1],Array.from({length:i},(_,k)=>n-1-k),"Bandingkan "+a[j]+" dan "+a[j+1],"Bubble Sort membandingkan dua elemen bersebelahan. Jika kiri lebih besar, keduanya ditukar.",cmp,sw);if(a[j]>a[j+1]){[a[j],a[j+1]]=[a[j+1],a[j]];sw++;moved=true;record(a,[j,j+1],[],"Tukar posisi","Nilai yang lebih kecil dipindahkan ke kiri agar urutan semakin benar.",cmp,sw)}}if(!moved)break;record(a,[],Array.from({length:i+1},(_,k)=>n-1-k),"Satu putaran selesai","Elemen terbesar pada bagian yang belum terurut sudah berada di posisi akhirnya.",cmp,sw)}
+  }else if(type==="selection"){
+   for(let i=0;i<n-1;i++){let min=i;for(let j=i+1;j<n;j++){cmp++;record(a,[min,j],[],"Cari nilai terkecil","Selection Sort mencari nilai terkecil pada bagian array yang belum terurut.",cmp,sw);if(a[j]<a[min])min=j}if(min!==i){[a[i],a[min]]=[a[min],a[i]];sw++}record(a,[i],Array.from({length:i+1},(_,k)=>k),"Tempatkan nilai minimum","Nilai terkecil dipindahkan ke posisi paling depan dari bagian yang belum terurut.",cmp,sw)}
+  }else if(type==="insertion"){
+   for(let i=1;i<n;i++){let key=a[i],j=i-1;record(a,[i],[],"Ambil nilai untuk disisipkan","Nilai "+key+" akan ditempatkan pada posisi yang tepat di bagian kiri yang sudah terurut.",cmp,sw);while(j>=0){cmp++;record(a,[j,j+1],[],"Bandingkan dengan bagian terurut","Jika elemen di kiri lebih besar dari "+key+", geser elemen tersebut ke kanan.",cmp,sw);if(a[j]>key){a[j+1]=a[j];sw++;record(a,[j,j+1],[],"Geser elemen ke kanan","Ruang kosong terbentuk untuk menyisipkan nilai yang sedang diproses.",cmp,sw);j--}else break}a[j+1]=key;record(a,[j+1],[],"Sisipkan "+key,"Nilai ditempatkan pada posisi yang benar. Bagian kiri kini tetap terurut.",cmp,sw)}
+  }else{
+   function mergeSort(lo,hi){if(hi-lo<=1)return;let mid=Math.floor((lo+hi)/2);mergeSort(lo,mid);mergeSort(mid,hi);let left=a.slice(lo,mid),right=a.slice(mid,hi),i=0,j=0,k=lo;while(i<left.length&&j<right.length){cmp++;record(a,[lo+i,mid+j],[],"Bandingkan dua bagian","Merge Sort menggabungkan dua bagian yang masing-masing sudah terurut.",cmp,sw);if(left[i]<=right[j])a[k++]=left[i++];else{a[k++]=right[j++];sw++}record(a,Array.from({length:k-lo},(_,x)=>lo+x),[],"Gabungkan elemen","Ambil nilai terkecil dari bagian kiri atau kanan ke posisi berikutnya.",cmp,sw)}while(i<left.length)a[k++]=left[i++];while(j<right.length)a[k++]=right[j++];record(a,Array.from({length:hi-lo},(_,x)=>lo+x),[],"Penggabungan selesai","Dua bagian berhasil digabung menjadi satu bagian terurut.",cmp,sw)}mergeSort(0,n)
+  }
+  record(a,[],Array.from({length:n},(_,i)=>i),"Selesai!","Semua elemen sudah berada dalam urutan dari kecil ke besar.",cmp,sw);
+ }
+ function render(){
+  const s=steps[cursor],max=Math.max(...original,1);
+  stage.innerHTML="";
+  s.a.forEach((v,i)=>{const bar=document.createElement("div");bar.className="algo-bar"+(s.active.includes(i)?" active":"")+(s.sorted.includes(i)?" sorted":"");bar.style.height=Math.max(12,v/max*175)+"px";const label=document.createElement("span");label.textContent=v;bar.appendChild(label);stage.appendChild(bar)});
+  $("algoStep").textContent="Langkah "+(cursor+1)+" dari "+steps.length;
+  $("algoCounts").textContent="Perbandingan: "+s.comparison+" · Perpindahan: "+s.swaps;
+  $("algoAction").textContent=s.action;$("algoDetail").textContent=s.detail;
+  $("algoPrev").disabled=cursor===0;$("algoNext").disabled=cursor===steps.length-1;
+  $("algoPlay").textContent=timer?"Ⅱ Pause":(cursor===steps.length-1?"↻ Putar lagi":"▶ Play");
+ }
+ function stop(){if(timer){clearInterval(timer);timer=null}if($("algoPlay"))$("algoPlay").textContent=cursor===steps.length-1?"↻ Putar lagi":"▶ Play"}
+ function go(i){cursor=Math.max(0,Math.min(steps.length-1,i));render();if(cursor===steps.length-1)stop()}
+ function parse(){const vals=$("algoInput").value.split(",").map(x=>Number(x.trim()));if(!vals.length||vals.some(x=>!Number.isFinite(x))||vals.length>14){$("algoDetail").textContent="Masukkan 2–14 angka yang valid, dipisahkan dengan koma.";return false}original=vals;return true}
+ function rebuild(){stop();if(!parse())return;const type=$("algoType").value;buildSteps(type,original);cursor=0;const c=complexity[type];$("algoBest").textContent=c[0];$("algoAverage").textContent=c[1];$("algoWorst").textContent=c[2];render()}
+ $("algoBuild").addEventListener("click",rebuild);
+ $("algoReset").addEventListener("click",()=>{stop();cursor=0;render()});
+ $("algoNext").addEventListener("click",()=>{stop();go(cursor+1)});
+ $("algoPrev").addEventListener("click",()=>{stop();go(cursor-1)});
+ $("algoType").addEventListener("change",rebuild);
+ $("algoGenerate").addEventListener("click",()=>{$("algoInput").value=Array.from({length:7},()=>Math.floor(Math.random()*49)+1).join(", ");rebuild()});
+ $("algoPlay").addEventListener("click",()=>{if(timer){stop();return}if(cursor===steps.length-1)cursor=0;render();timer=setInterval(()=>go(cursor+1),Number($("algoSpeed").value)||650);$("algoPlay").textContent="Ⅱ Pause"});
+ $("algoSpeed").addEventListener("change",()=>{if(timer){stop();$("algoPlay").click()}});
+ rebuild();
+})();
+</script>
+
 </body>
 </html>
